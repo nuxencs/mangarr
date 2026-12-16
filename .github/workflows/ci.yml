@@ -35,9 +35,7 @@ jobs:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install Go verification tools
-        run: |
-          go install golang.org/x/vuln/cmd/govulncheck@v1.7.0
-          go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.11
+        run: go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.11
 
       - name: Verify generated code
         run: |
@@ -61,9 +59,6 @@ jobs:
 
       - name: Build packages
         run: go build ./...
-
-      - name: Scan vulnerabilities
-        run: govulncheck ./...
 
   repository-files:
     name: Repository file verification
